@@ -117,6 +117,24 @@ def main():
     if "Story points" not in existing:
         create_field(project_id, "Story points", "NUMBER")
 
+    views = graphql("""
+    query($id: ID!) {
+      node(id: $id) { ... on ProjectV2 { views(first: 100) {
+        nodes { name }
+      } } }
+    }
+    """, {"id": project_id})["node"]["views"]["nodes"]
+    existing_views = {view["name"] for view in views}
+    for name, layout in [("Backlog", "TABLE_LAYOUT"), ("Sprint", "BOARD_LAYOUT"),
+                         ("Roadmap", "ROADMAP_LAYOUT")]:
+        if name not in existing_views:
+            graphql("""
+            mutation($input: CreateProjectV2ViewInput!) {
+              createProjectV2View(input: $input) { projectV2View { id } }
+            }
+            """, {"input": {"projectId": project_id, "name": name, "layout": layout}})
+            print(f"Created view: {name}", flush=True)
+
     query = """
     query($id: ID!, $owner: String!, $name: String!) {
       node(id: $id) { ... on ProjectV2 { repositories(first: 100) {

@@ -17,15 +17,15 @@ is interrupted, rerun with `--project-number NUMBER` to finish the same
 project; it reuses existing fields and labels. It does not change existing
 field options or iteration settings.
 
-The script creates type labels, a project, a Sprint iteration field with
-two-week iterations starting today, Priority and Story points fields, and
-links the repository. GitHub may create a small initial set of iterations;
-manage the schedule in the field settings. Configure the built-in **Item added
+The script creates type labels, a project, a Sprint iteration field with four
+two-week iterations starting today, Priority and Story points fields, three
+views, and links the repository. Manage the sprint schedule in the field
+settings. Configure the built-in **Item added
 to project** workflow and an **Auto-add to project** workflow for the
 repository in the project UI. Linking alone does not add issues automatically.
 Without auto-add, add issues to the project manually.
 
-Create these views in the project UI:
+Customize the created views in the project UI:
 
 | View | Layout | Filter or grouping |
 | --- | --- | --- |

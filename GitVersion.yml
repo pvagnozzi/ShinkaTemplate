@@ -12,6 +12,8 @@ branches:
   hotfix:
     regex: ^hotfix[/-](?<BranchName>.+)
     source-branches: [main]
+  pull-request:
+    source-branches: [develop, main, release, feature, support, hotfix, stage, stable]
   stage:
     regex: ^stage$
     mode: ContinuousDelivery
