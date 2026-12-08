@@ -39,4 +39,5 @@ jobs:
       - name: Report version
         env:
           VERSION: ${{ steps.version.outputs.fullSemVer }}
-        run: echo "GitVersion: $VERSION"
+        run: |
+          echo "GitVersion: $VERSION"
