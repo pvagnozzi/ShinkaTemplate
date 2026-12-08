@@ -1,0 +1,21 @@
+name: Epic
+description: Track a large business outcome
+title: "[Epic] "
+labels: ["type: epic"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Business outcome
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Success criteria
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and dependencies

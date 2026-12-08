@@ -1,0 +1,19 @@
+name: User Story
+description: Describe a user need and its acceptance criteria
+title: "[Story] "
+labels: ["type: user story"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      placeholder: As a ..., I want ..., so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      placeholder: Given ..., when ..., then ...
+    validations:
+      required: true

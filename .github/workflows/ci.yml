@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  branch-policy:
+    name: Branch policy
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check pull request direction
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        shell: bash
+        run: |
+          case "$BASE:$HEAD" in
+            dev:feature/*|dev:bugfix/*|dev:stage|stage:dev|stage:stable|stable:stage|stable:main|main:stable|main:hotfix/*) ;;
+            *) echo "::error::Unsupported pull request direction: $HEAD -> $BASE"; exit 1 ;;
+          esac
+
+  gitversion:
+    name: GitVersion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gittools/actions/gitversion/setup@v3.2.1
+        with:
+          versionSpec: '6.8.x'
+      - id: version
+        uses: gittools/actions/gitversion/execute@v3.2.1
+      - name: Report version
+        env:
+          VERSION: ${{ steps.version.outputs.fullSemVer }}
+        run: echo "GitVersion: $VERSION"

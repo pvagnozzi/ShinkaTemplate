@@ -1,0 +1,17 @@
+name: Task
+description: Track a unit of implementation work
+title: "[Task] "
+labels: ["type: task"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+    validations:
+      required: true

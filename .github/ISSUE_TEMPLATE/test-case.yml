@@ -1,0 +1,34 @@
+name: Test Case
+description: Define a manually executable test
+title: "[Test Case] "
+labels: ["type: test case"]
+body:
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Preconditions and test data
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and execution evidence
+  - type: checkboxes
+    id: result
+    attributes:
+      label: Execution
+      options:
+        - label: Executed
+        - label: Passed

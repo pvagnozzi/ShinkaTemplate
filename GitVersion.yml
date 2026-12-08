@@ -1,0 +1,26 @@
+workflow: GitFlow/v1
+branches:
+  develop:
+    regex: ^dev$
+    label: alpha
+  main:
+    regex: ^main$
+    source-branches: [stable, hotfix]
+  feature:
+    regex: ^(feature|bugfix)[/-](?<BranchName>.+)
+    source-branches: [develop]
+  hotfix:
+    regex: ^hotfix[/-](?<BranchName>.+)
+    source-branches: [main]
+  stage:
+    regex: ^stage$
+    mode: ContinuousDelivery
+    label: stage
+    increment: Inherit
+    source-branches: [develop, stable]
+  stable:
+    regex: ^stable$
+    mode: ContinuousDelivery
+    label: rc
+    increment: Inherit
+    source-branches: [stage, main]
